@@ -18,9 +18,9 @@ After obtaining links to every reading in Voca, more details for each reading ca
 
 ## Data
 
-As of Oct 18, 2026, there are 1163 readings in Voca. 88 of these readings do not have any tags.
+As of Oct 18, 2026, there are 1163 readings in Voca. 88 of these readings do not have any tags. 141 of the readings function as placeholders for content only accessible at the Poetry Center; they may contain tags but do not have associated tracks.
 
-There are 11479 tracks across the readings. A track is a segment of a reading. The majority of them do not have any tags. Track-level tags became more frequent beginning around 2021. Oftentimes, the tags given to the tracks are not the same as the ones given to the readings.
+There are 11479 tracks across the readings. A track is a segment of a reading. 9824 tracks do not have any tags. Track-level tags became more frequent beginning around 2021. Oftentimes, the tags given to the tracks are not the same as the ones given to the readings.
 
 Most of the tracks can be broadly categorized as follows:
 - Introduction: Someone introduces the reader.
@@ -123,8 +123,10 @@ Eavan Boland's 2003 reading contains a malformed template issue, where a section
 
 ![Missing mov in Eavan Boland reading](../../assets/adventures-in-web-scraping/missing-mov.png)
 
+Finally, web scraping gives a snapshot of the metadata. Even for older readings, the data is constantly getting updated by the Poetry Center staff. For example, the `americana` tag in William Kloefkorn's reading on February 23, 1977 when we scraped the site in October was replaced with an `American culture` tag when we tried to find it in November.
+
 ## Code and Ethics
 
 The code used for web scraping can be found in our Github repository.
 
-Web scraping can put substantial load on a web server and the contents may be subject to copyright. We had the permission of the Poetry Center to scrape Voca.
+Web scraping can put substantial load on a web server and the contents may be subject to copyright. We thank the Poetry Center for giving us permission to scrape Voca.
