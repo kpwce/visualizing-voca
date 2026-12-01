@@ -1,0 +1,104 @@
+---
+title: 'How We Visualized'
+description: 'How and why we created the data visualizations.'
+---
+
+## Home
+
+When we were looking at the Voca metadata, we were overwhelmed by its complexity. The main page gently introduces the reading and track structure of the archive.
+
+### Scrollytelling
+
+To make the layers of metadata more digestible, we decided to use a scrollytelling narrative to guide the visitor through the various pieces of the the metadata, such as the publication information and tags.
+
+Scrollama.js is used to implement the scrolling. The resizing logic was difficult to get correct. [The Pudding's docs](https://pudding.cool/process/introducing-scrollama/) were very helpful for understanding how the library works.
+
+The color-changing list of tracks was made from scratch with d3.js.
+
+### Word Cloud
+
+The original incentive to get track genres was to be able to analyze uncollected work in Voca. There was no clear way to identify which tracks corresponded to work, as opposed to an introduction or commentary.
+
+For a first pass, a heuristic was used to classify the tracks. If the track was named `Introduction`, `Welcome`, or `Opening Remarks`, that was a good indicator that it was an introduction. Similar rules were written for conclusions and discussions. If a track was tagged as a `song`, `prose`, `prose poem` or similar, it was likely in that respective category. Some tracks were tagged with multiple genres. If a track was surrounded by double quotes, we defaulted to labeling it as a poem as most poems were not tagged as `poem`. The genre tags were generally better at highlighting things that were not a poem. The heuristic missed a lot of cases and the outcomes required extensive manual review.
+
+Some tracks beginning with `Excerpt ...` might have been from a long poem, short story, or memoir. In that case, research was done on the citation and the exact track needed to be reviewed. Sometimes, a work that may have been classified as one genre by the publisher was interpreted as a different genre when it was read in the reading. Some tracks are difficult to classify, prompting questions about what exactly is a poem?
+
+The metadata was insufficient for determining track genres and we accept that misclassifications still exist among the over 10 thousand tracks classified.
+
+With around 20 items, we thought the set of tag classes would be fun to explore in a more serendipitous fashion with a word cloud visualization using [d3's wordcloud plugin](https://d3-graph-gallery.com/wordcloud.html).
+
+We note that this approach limits accessibility and creates unnecessary problems:
+> Building a wordcloud is a pitfall on its own, except if it is done for aesthetic reasons.
+- [From "Common mistakes" in From Data to Viz](https://www.data-to-viz.com/graph/wordcloud.html)
+
+Rest assured that the word cloud choice was indeed made for aesthetic reasons. In Alysa's project development tasks, the visualization is nicknamed "Whimsy Wordcloud," to suggest its playful purpose.
+
+## Uncollected Essay
+
+We were really excited about the uncollected poetry in Voca and figuring out how to go about visualizing it. Uncollected work appears on the track level, but it's often difficult to understand without the surrounding context, i.e., other tracks in the reading.
+
+Additionally, tens of thousands of tracks is difficult to visualize.
+
+To decrease the cardinality and preserve the context in which the uncollected work appears, reading tracks are visualized instead. When we made the graph, we expected there to be a lot less uncollected work and possibly temporal clusters. However, around a quarter of the readings had uncollected work so we are unsure how useful the timeline graph is. Both reading points on the graphs and readings in the table can be clicked to open a reading to find uncollected work.
+
+For labeling uncollected work, we checked if the track had `uncollected` or `unpublished` in its citation and/or description. Although the Poetry Center suggests a distinction between the two, we found it to be inconsistent and opted to aggregated them into one term, "uncollected". This also had a cleaner visual appearance.
+
+## Tags Essay
+
+The tags essay aimed to dig into the complexity and scale of the topic tags on readings and track.
+
+### Cloud of words
+
+Interestingly enough, the topic tags began as a word cloud. However, there are way too many tags at the moment for a word cloud visualization to be feasible. To illustrate this point, we made our own cloud of the ~3000 reading tags with HTML5 Canvas.
+
+### Treemap Typology
+
+To try to grasp the semantic field of the tags, we decided to try to develop a typology for the reading tags. This is how we did it:
+
+1. In Python, we used small language model (`all-MiniLM-L6-v2`) to get sentence embeddings for the tags that captured semantics.
+
+2. We clustered the tags, using the embeddings, with a k-means algorithm. We ended up with 49 clusters, based on the silhouette score (though scores were unsurprisingly low, demonstrating poorly defined clusters) and qualitative evaluation. This amount was a sweet spot between having to make the clusters finer in our typology and having way too many clusters to understand a bigger picture.
+
+3. We labeled the overarching meaning relating the tags within a cluster. This was imperfect but allowed us to generate first-level categories for the tags.
+
+4. We manually moved each cluster into the different first-level categories, refining and defining subcategories. Sometimes this meant breaking clusters apart.
+
+4. We also cleaned up the typos and clearly duplicated tags with OpenRefine.
+
+This process sent us into many internal dilemmas on how to classify things, if we should classify things, and why things existed in the first place. We attempted to express this in the rest of the essay. There are many layers of interpretation at play in the tags and in our visualizations. The treemap is made based on [Mike Bostock's zoomable treemap example](https://observablehq.com/@d3/zoomable-treemap).
+
+### Metamap
+
+The tag classifications were useful for seeing what locations were represented. We used these locations to make a map in Canva.
+
+### Most Frequent Tags
+
+We were also curious about what tags appeared most often in readings and tracks, as well as whether there was any correlation between them. Getting reading and track tags is a straightforward aggregation of tags in the respective fields.
+
+Getting co-occuring tags is a little bit more involved. We wrote an algorithm in Python for producing this, and the logic follows:
+
+1. The reading URL is a key to identify a reading uniquely, as well as the reading a track pertains to. Create a map from reading URL → reading tags.
+2. Create a map from reading URL → track tags. Track tags is a bag (including duplicates) of all tags from the tracks under the same reading.
+3. Create a frequency map of reading-track tag pairs. To do so, take the Cartesian product between the set of reading tags and the set of track tags, for every reading.
+4. Inspect the frequency map, which shows the co-occuring tags.
+
+
+### Missing Tags over Years
+
+For readings and tracks separately, we created a nested map from year → (number of tags → count/frequency).
+
+Then we created an interactive visualization with filtering in Vega-Altair, that was exported to Vega-Lite to be integrated with our HTML site.
+
+## Metapoetry Essay
+
+Using spaCy, a natural language processing library in Python, we tagged the tags by parts of speech.
+
+Then, we used this to write a metapoem with the tags and created a magnet poetry set.
+
+## Conversion to Poster
+
+The poster was created using Illustrator.
+
+Our project is text-heavy so we wanted to focus on more visuals. We drew creatures from a 2012 reading that did a poetic inventory of Saguaro National Park, as well as a coyote for our tags section. Photoshop and Illustrator were used for the artwork.
+
+Our project is also a static site deployed on GitHub, specifically built with Astro.js and Svelte (clearly not in poster format). The interactive visualizations were then converted from HTML to SVG using [wkhtmltopdf](https://wkhtmltopdf.org/).
