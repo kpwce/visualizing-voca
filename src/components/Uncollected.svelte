@@ -23,7 +23,7 @@
     <!-- modal dialog UI -->
     <dialog id="track-dialog">
         <div class="dlg-header">
-            <h4 id="dlg-title"></h4>
+            <h4 id="dlg-title">Title</h4>
             <button class="dlg-close" type="button"> ✕ </button>
         </div>
         <div id="dlg-body" style="margin-top: 1rem;"></div>
@@ -36,12 +36,6 @@
     max-width: 100%;
   }
 
-  .rd-filters {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1rem;
-    align-items: center;
-  }
 
   .rd-table-container {
     max-height: 340px;

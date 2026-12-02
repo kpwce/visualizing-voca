@@ -54,7 +54,7 @@ h1 {
 }
 
 h2 {
-	font-size: 2.441em;
+	font-size: 2.2em;
 }
 
 h3 {
@@ -72,6 +72,9 @@ h5 {
 strong,
 b {
 	font-weight: 700;
+}
+it {
+	font-style: italic;
 }
 
 a {
