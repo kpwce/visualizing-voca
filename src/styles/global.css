@@ -73,6 +73,7 @@ strong,
 b {
 	font-weight: 700;
 }
+
 it {
 	font-style: italic;
 }
@@ -154,24 +155,26 @@ hr {
 	main {
 		padding: 1em;
 	}
+
 	h1 {
 		font-size: 2.5em;
 	}
-h2 {
-	font-size: 2em;
-}
 
-h3 {
-	font-size: 1.5em;
-}
+	h2 {
+		font-size: 2em;
+	}
 
-h4 {
-	font-size: 1em;
-}
+	h3 {
+		font-size: 1.5em;
+	}
 
-h5 {
-	font-size: 0.75em;
-}
+	h4 {
+		font-size: 1em;
+	}
+
+	h5 {
+		font-size: 0.75em;
+	}
 }
 
 .sr-only {
@@ -190,4 +193,33 @@ h5 {
 	clip-path: inset(50%);
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
+}
+
+.scrollable-table {
+	max-height: 340px;
+	overflow-y: auto;
+	border: 1px solid #e0e0e0;
+	border-radius: 5px;
+}
+
+.grid {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.92rem;
+}
+
+.grid thead th {
+	position: sticky;
+	top: 0;
+	background: rgb(215, 215, 215);
+	text-align: left;
+	padding: 10px;
+	z-index: 1;
+}
+
+.grid tbody td {
+	padding: 10px;
+	border-bottom: 1px solid #eee;
+	vertical-align: top;
+	text-align: left;
 }

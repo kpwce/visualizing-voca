@@ -1,0 +1,35 @@
+---
+interface Props {
+  specUrl: string;
+}
+const { specUrl } = Astro.props;
+---
+<!-- see docs: https://docs.astro.build/en/basics/astro-components/ -->
+<div class="vega-altair-chart" data-spec-url={specUrl}></div>
+<style>
+  .vega-altair-chart {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0; /* Prevents flex/grid parents from stretching */
+    overflow-x: auto; /* Fallback scroll if chart has fixed-width elements */
+  }
+
+  /* Reach inside the dynamically injected vega-embed container */
+  .vega-altair-chart :global(.vega-embed),
+  .vega-altair-chart :global(svg),
+  .vega-altair-chart :global(canvas) {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+</style>
+<script>
+  import vegaEmbed from 'vega-embed';
+
+  document.querySelectorAll('.vega-altair-chart').forEach((el) => {
+    const url = el.getAttribute('data-spec-url');
+    if (url) {
+      vegaEmbed(el as HTMLElement, url, { actions: false });
+    }
+  });
+</script>

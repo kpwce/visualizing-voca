@@ -150,7 +150,7 @@
 		/>
 
 		<div class="scrollable-table">
-			<table id="grid">
+			<table class="grid">
 				<thead>
 					<tr>
 						<th>Reading</th>
@@ -246,35 +246,6 @@
 		border-radius: 6px;
 		box-sizing: border-box;
         font-family: "Baskerville", 'Times New Roman', Times, serif;
-	}
-
-	.scrollable-table {
-		max-height: 340px;
-		overflow-y: auto;
-		border: 1px solid #e0e0e0;
-		border-radius: 5px;
-	}
-
-	#grid {
-		width: 100%;
-		border-collapse: collapse;
-		font-size: 0.92rem;
-	}
-
-	#grid thead th {
-		position: sticky;
-		top: 0;
-		background: rgb(215, 215, 215);
-		text-align: left;
-		padding: 10px;
-		z-index: 1;
-	}
-
-	#grid tbody td {
-		padding: 10px;
-		border-bottom: 1px solid #eee;
-		vertical-align: top;
-        text-align: left;
 	}
 
 
