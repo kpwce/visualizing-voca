@@ -51,7 +51,7 @@
         }
 
         .step:last-child {
-            margin-bottom: 70vh; 
+            margin-bottom: 50vh; 
         }
 
         .step p {
@@ -184,8 +184,8 @@ const cloud = cloudModule.default ?? cloudModule;
 		svg = d3.select(chartEl).append("svg");
 
 		d3.csv("./visualizing-voca/visualization_data/terrance_hayes.csv").then((data) => {
-			const squareSize = 24;
-			const gap = 4;
+			const squareSize = 22;
+			const gap = 3;
 
 			rectangles = svg
 				.selectAll("rect")
@@ -212,7 +212,7 @@ const cloud = cloudModule.default ?? cloudModule;
 					"font-family",
 					"Baskerville, Georgia, Times, 'Times New Roman', serif"
 				)
-				.style("font-size", "13px")
+				.style("font-size", "12px")
 				.text((d) => d.Track);
 
 			scroller

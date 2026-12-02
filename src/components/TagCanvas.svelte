@@ -10,8 +10,11 @@
 
     function handleResize() {
       if (!canvas) return;
-      canvas.width = canvas.clientWidth;
-      canvas.height = canvas.clientHeight;
+      // Only wipe/resize if the width actually changed (ignores mobile address bar scroll)
+      if (canvas.width !== canvas.clientWidth) {
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+      }
     }
 
     handleResize();
@@ -21,22 +24,19 @@
       try {
         const response = await fetch('./visualizing-voca/visualization_data/reading_tag_counts.json');
         const countsDict = await response.json();
-
         if (isDestroyed) return;
 
-        const freqs = Object.values(countsDict);
-        const maxFreq = Math.max(...freqs);
+        const maxFreq = Math.max(...Object.values(countsDict));
+        ctx.font = '18px serif';
 
-        const words = Object.entries(countsDict).map(([text, freq]) => {
-          const brightness = 0.2 + (freq / maxFreq) * 0.8;
-          return {
-            text,
-            brightness,
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            speed: 0.1 + Math.random(),
-          };
-        });
+        const words = Object.entries(countsDict).map(([text, freq]) => ({
+          text,
+          width: ctx.measureText(text).width, // Measure ONCE here instead of every frame
+          brightness: 0.2 + (freq / maxFreq) * 0.8,
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          speed: 0.1 + Math.random(),
+        }));
 
         function loop() {
           if (isDestroyed) return;
@@ -46,11 +46,7 @@
 
           for (const w of words) {
             w.x -= w.speed;
-            const textWidth = ctx.measureText(w.text).width;
-
-            if (w.x < -textWidth) {
-              w.x = canvas.width;
-            }
+            if (w.x < -w.width) w.x = canvas.width;
 
             ctx.fillStyle = `rgba(255, 255, 255, ${w.brightness})`;
             ctx.fillText(w.text, w.x, w.y);
@@ -67,10 +63,10 @@
 
     init();
 
-return () => {
+    return () => {
       isDestroyed = true;
       window.removeEventListener('resize', handleResize);
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      cancelAnimationFrame(animationFrameId);
     };
   });
 </script>

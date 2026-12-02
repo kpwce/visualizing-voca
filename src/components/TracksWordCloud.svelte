@@ -34,6 +34,9 @@
 	});
 
 	onMount(() => {
+		let lastWidth = 0;
+		let resizeTimer;
+
 		function drawCloud() {
 			if (!cloudWrapperEl || !wordcloudSvgEl || words.length === 0) return;
 
@@ -41,8 +44,12 @@
 				250,
 				Math.floor(cloudWrapperEl.clientWidth - 30)
 			);
-			const height = 400;
 
+			// Ignore mobile address-bar scrolls if width didn't change
+			if (width === lastWidth) return;
+			lastWidth = width;
+
+			const height = 400;
 			const maxCount = Math.max(1, ...words.map((w) => w.tracks.length));
 			const maxFontSize = Math.min(84, Math.floor(width / 6));
 			const sizeScale = d3
@@ -55,7 +62,6 @@
 				.attr("width", width)
 				.attr("height", height)
 				.attr("viewBox", `0 0 ${width} ${height}`);
-			wordcloudsvg.selectAll("*").remove();
 
 			const wordList = words.map((word) => ({
 				text: word.text,
@@ -71,6 +77,9 @@
 				.font("Georgia")
 				.fontSize((word) => word.size)
 				.on("end", (layoutWords) => {
+					// Clear old words ONLY after new layout is ready (no blank flash)
+					wordcloudsvg.selectAll("*").remove();
+
 					wordcloudsvg
 						.append("g")
 						.attr(
@@ -103,6 +112,11 @@
 				.start();
 		}
 
+		function handleResize() {
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(drawCloud, 150);
+		}
+
 		fetch("./visualizing-voca/wordcloud_data.json")
 			.then((response) => {
 				if (!response.ok) throw new Error("JSON file not loading!");
@@ -117,10 +131,11 @@
 			})
 			.catch((error) => console.error("Wordcloud error: " + error));
 
-		window.addEventListener("resize", drawCloud);
+		window.addEventListener("resize", handleResize);
 
 		return () => {
-			window.removeEventListener("resize", drawCloud);
+			clearTimeout(resizeTimer);
+			window.removeEventListener("resize", handleResize);
 		};
 	});
 </script>
