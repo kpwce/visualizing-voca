@@ -1,7 +1,7 @@
 <div class="rd-dashboard">
 
     <p>
-        There is so much more to explore. Around a quarter of the readings in Voca have at least one uncollected or unpublished work.
+        There is so much more to explore. Around a quarter of the readings in Voca have at least one uncollected or unpublished work. These readings are represented by blue dots in the chart.
     </p>
 
     <div class="chart" id="chart-container"></div>

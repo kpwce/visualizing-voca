@@ -5,7 +5,7 @@ description: 'How and why we created the data visualizations.'
 
 ## Home
 
-When we were looking at the Voca metadata, we were overwhelmed by its complexity. The main page gently introduces the reading and track structure of the archive.
+When we were looking at the Voca metadata, we were overwhelmed by its complexity. That was not the experience we wanted to present to our audience on the first page. So, the home page gently introduces the reading and track structure of the archive.
 
 ### Scrollytelling
 
@@ -13,25 +13,24 @@ To make the layers of metadata more digestible, we decided to use a scrollytelli
 
 Scrollama.js is used to implement the scrolling. The resizing logic was difficult to get correct. [The Pudding's docs](https://pudding.cool/process/introducing-scrollama/) were very helpful for understanding how the library works.
 
-The color-changing list of tracks was made from scratch with d3.js.
+The color-changing list of tracks was made from scratch with d3.js. It is a list of colored rectangles and text labels.
 
 ### Word Cloud
 
-The original incentive to get track genres was to be able to analyze uncollected work in Voca. There was no clear way to identify which tracks corresponded to work, as opposed to an introduction or commentary.
+> Building a wordcloud is a pitfall on its own, except if it is done for aesthetic reasons.
+- [From "Common mistakes" in From Data to Viz](https://www.data-to-viz.com/graph/wordcloud.html)
+
+The word cloud was indeed made for aesthetic reasons. In Alysa's project development tasks, the visualization is nicknamed "Whimsy Wordcloud," to suggest its playful purpose.
+
+The original incentive to get track genres was to be able to analyze uncollected work in Voca (not to build a word cloud!). There was no clear way to identify which tracks corresponded to work, as opposed to an introduction or commentary.
 
 For a first pass, a heuristic was used to classify the tracks. If the track was named `Introduction`, `Welcome`, or `Opening Remarks`, that was a good indicator that it was an introduction. Similar rules were written for conclusions and discussions. If a track was tagged as a `song`, `prose`, `prose poem` or similar, it was likely in that respective category. Some tracks were tagged with multiple genres. If a track was surrounded by double quotes, we defaulted to labeling it as a poem as most poems were not tagged as `poem`. The genre tags were generally better at highlighting things that were not a poem. The heuristic missed a lot of cases and the outcomes required extensive manual review.
 
 Some tracks beginning with `Excerpt ...` might have been from a long poem, short story, or memoir. In that case, research was done on the citation and the exact track needed to be reviewed. Sometimes, a work that may have been classified as one genre by the publisher was interpreted as a different genre when it was read in the reading. Some tracks are difficult to classify, prompting questions about what exactly is a poem?
 
-The metadata was insufficient for determining track genres and we accept that misclassifications still exist among the over 10 thousand tracks classified.
+The metadata was insufficient for determining track genres and we accept that misclassifications still exist among the over 10 thousand tracks classified. The word cloud aims to illustrate that there is so much more than poetry in Voca. The results we got were good enough to identify which tracks had some kind of work that we could analyze for uncollected content.
 
-With around 20 items, we thought the set of tag classes would be fun to explore in a more serendipitous fashion with a word cloud visualization using [d3's wordcloud plugin](https://d3-graph-gallery.com/wordcloud.html).
-
-We note that this approach limits accessibility and creates unnecessary problems:
-> Building a wordcloud is a pitfall on its own, except if it is done for aesthetic reasons.
-- [From "Common mistakes" in From Data to Viz](https://www.data-to-viz.com/graph/wordcloud.html)
-
-Rest assured that the word cloud choice was indeed made for aesthetic reasons. In Alysa's project development tasks, the visualization is nicknamed "Whimsy Wordcloud," to suggest its playful purpose.
+With around 20 items, we thought the set of tag classes would be fun to explore in a more serendipitous fashion with a word cloud visualization using [d3's wordcloud plugin](https://d3-graph-gallery.com/wordcloud.html). The size of the word is determined by taking the square root of the track category frequency, scaled to be large enough to read while making differences in frequency distinguishable.
 
 ## Uncollected Essay
 
@@ -39,9 +38,19 @@ We were really excited about the uncollected poetry in Voca and figuring out how
 
 Additionally, tens of thousands of tracks is difficult to visualize.
 
-To decrease the cardinality and preserve the context in which the uncollected work appears, reading tracks are visualized instead. When we made the graph, we expected there to be a lot less uncollected work and possibly temporal clusters. However, around a quarter of the readings had uncollected work so we are unsure how useful the timeline graph is. Both reading points on the graphs and readings in the table can be clicked to open a reading to find uncollected work.
+To decrease the cardinality and preserve the context in which the uncollected work appears, reading tracks are visualized instead.
 
-For labeling uncollected work, we checked if the track had `uncollected` or `unpublished` in its citation and/or description. Although the Poetry Center suggests a distinction between the two, we found it to be inconsistent and opted to aggregated them into one term, "uncollected". This also had a cleaner visual appearance.
+For labeling uncollected work, we checked if the track had `uncollected` or `unpublished` in its citation and/or description if its classification was some kind of work. For example, it doesn't make as much sense to analyze introductions for instances of uncollected work. Although the Poetry Center suggests a distinction between the two, we found it to be inconsistent and opted to aggregated them into one term, "uncollected". This also had a cleaner visual appearance.
+
+The chart was originally created in Vega-Altair as a part of exploratory data analysis and then expanded in [Observable](https://observablehq.com/following) as a Vega-Lite visual integrated with a modal of tracks. After a lot of debugging with Google Gemini and the help of Devin Bayley at the Data Cooperative, the chart and scrollable table made it into our website.
+
+If one wanted to find uncollected work in Voca's search interface, keywords like "uncollected" could be used, but it wasn't apparent where the results matched the query; it might be in the transcripts, the citation, or the reading description.
+
+The visualization, although not the most intuitive, enables a summary of all uncollected and unpublished work in readings. It surprised us that around a tenth of the tracks had uncollected work, spanning around a quarter of the readings. The chart also allows us to understand temporal patterns and potential interactions between readings. A lot of reading events are collaborative but often get split into multiple Voca readings by reader so the y-axis on the chart made interactions between readers, possibly influencing which poems they read, easier to explore. Clicking on a colored point brings up the track-level breakdown with citation information, track classification, and track name. It situates the uncollected work in the broader context of the reading. This was by far the most interesting visualization for Alysa to make and explore.
+
+That all said, the chart is not the most intuitive and usable interface, so a table representation is provided, too.
+
+
 
 ## Tags Essay
 
