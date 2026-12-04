@@ -47,137 +47,49 @@ import VegaAltairChart from "../components/VegaAltairChart.astro";
         <h3>How many tags?</h3>
 
         <p>
-          One of the first things we noticed about the tags is that some poetry
-          readings have tags associated with individual poems, while others only
-          have tags associated with the reading as a whole. This disparity is a
-          result of inconsistent grant funding for the Poetry Center’s
-          digitization projects.
+          Many of the poetry readings are broken up into a series of tracks.
+          Tracks generally either represent a single poem or opening/closing
+          remarks by the poet or Poetry Center staff.
         </p>
 
-        <p>Earlier reading recordings tend to have less tags.</p>
+        <p>
+          Due to inconsistent grant funding for the Poetry Center's digitization
+          projects, some readings have tags associated with individual tracks,
+          while others only have tags associated with the reading as a whole,
+          and earlier readings tend to have fewer tags than more recent ones.
+        </p>
+
         <VegaAltairChart
           specUrl="visualizing-voca/reading_tags_histogram.json"
         />
 
         <p>
-          The story is more extreme for tracks. The vast majority of tracks do
-          not have tags.
+          This inconsistency becomes more obvious when examining tracks; the
+          vast majority of tracks do not have tags.
         </p>
         <VegaAltairChart specUrl="visualizing-voca/track_tags_histogram.json" />
 
         <p>
-          There is another layer of complexity to these tags; not all readings
-          and tracks have tags in the first place. This is more obvious for
-          tracks; the vast majority of tracks do not have tags.
-        </p>
-        <h3>A Typology of Reading Tags</h3>
-
-        <p>
-          This lack of complete metadata emphasizes that any analysis of the
+          This lack of consistent metadata emphasizes that any analysis of the
           tags answers more questions about the tags themselves, rather than the
           themes and content of the readings.
         </p>
         <p>
-          Additionally, this makes some things unsearchable. This means that a
-          person searching for poems associated with{" "}
-          <a href="https://voca.arizona.edu/items-with-tag/6170/6170">love
-          </a>{" "}
-          will possibly have an incomplete list of readings. It also means that some poems will
-          likely be discovered as patrons spend time in the archive, rather than as a
-          direct result from a search.
+          Additionally, some things are unsearchable. A patron searching for
+          poems associated with{" "}
+          <a href="https://voca.arizona.edu/items-with-tag/6170/6170">love </a>{
+            " "
+          }
+          will possibly find an incomplete list of readings. It also means that some
+          poems will likely be discovered as a result of time spend in the digital
+          archive, rather than directly from a search.
+        </p>
+        <p>
+          With these constraints in mind, we can compare the top 50 tags
+          associated with readings with the top 50 associated with tracks.
         </p>
 
-        The tags themselves consist of thousands of unique words and phrases
-        which are associated with the recordings. We scraped these from the site
-        and put them into Google Sheets to enable our data exploration. Looking
-        at the thousands of words in our spreadsheet, we felt both overwhelmed
-        in anticipation of trying to coax meaning from so much data and excited
-        by the actual language in the list. Voca is an archive of poetry, and
-        many of the tags reflect that subject matter with terms like{" "}
-        <a href="inside/outside worlds">
-          https://voca.arizona.edu/items-with-tag/5965/5965 inside/outside
-          worlds
-        </a>{" "}
-        ,’
-        <a href="ultratranslation">
-          https://voca.arizona.edu/items-with-tag/4835/4835 ultratranslation
-        </a>{" "}
-        ,{" "}
-        <a href="non-existence">
-          https://voca.arizona.edu/items-with-tag/6409/6409 non-existence
-        </a>{" "}
-        ’ and many others that seem to reflect a taggers’ response to the reading
-        more than any sort of search optimization.
-      </div>
-
-      <h3>Why explore digital tags?</h3>
-      <p>
-        The data from institutional digital archives such as Voca may surprise
-        users with its evidence of human creation. Despite a clean, alphabetized
-        digital interface, the tags contain language that resists
-        standardization and that reflects individual experiences with the
-        recordings. For example, the tags ‘surreal’ and ‘surrealism’ both
-        appear. An automated tagger would likely have collapsed these into one
-        term. The existence of both is evidence of the multiple taggers who made
-        slightly different associations with similar content.
-      </p>
-      <p>
-        While some digital archives develop less standardized metadata as a
-        result of community tagging practices, Voca's archive is an excellent
-        example of a digital archive which has been processed and tagged by
-        library staff members and still contains broad variation in tags. Both
-        the variations of actual words used and the type of data that seems to
-        have been prioritized in the tags varies between readings. The poetry
-        center has been building Voca for x years; this sort of variation
-        reflects the changes in staff, workflows, and understandings of digital
-        data over time.
-      </p>
-      <p>
-        Voca's archive, however, is an excellent example of a digital archive
-        which has been processed and tagged solely by library staff members and
-        still contains broad variation in tags. Both the variations of actual
-        words used and the type of data that seems to have been prioritized in
-        the tags varies between readings. The poetry center has been building
-        Voca for x years; this sort of variation reflects the changes in staff,
-        workflows, and understandings of digital data over time.
-      </p>
-      <p>
-        This kind of messy data is common in digital archives today, but it may
-        soon be seen as a product of its time. As AI tools become more routinely
-        used in library work, the future of digital tagging practices like
-        Vocas's grow even more uncertain.
-      </p>
-      <p>
-        Standardized digital tagging systems offer many benefits to digital
-        archives. They create data that is more user-friendly, more
-        search-engine friendly, and likely in smaller amounts. The purpose of
-        this essay is not to argue for the creation and use of purposefully
-        messy data. Instead, we are curious to discover the narratives contained
-        in this kind of layered, collaborative metadata. This is a particularly
-        interesting question today, as AI tools are becoming more routinely used
-        in library workflows, which makes the future of digital tagging
-        practices even more uncertain.
-      </p>
-
-      <h3>Categorizing tags</h3>
-
-      <p>Putting tags into categories is difficult.</p>
-
-      <p>
-        For example, there are multiple definitions of coyote that are reflected
-        in the readings and tracks bearing that tag.
-      </p>
-
-      <img
-        src="visualizing-voca/images/coyote.png"
-        alt="Drawing of the animal coyote"
-      />
-
-      <p>Sometimes the nature of the word resists a category.</p>
-      <TagBorderland client:visible />
-
-      <!-- bonus content on track tags -->
-      <h3>Reading vs. Track Tags</h3>
+        <h3>Reading vs. Track Tags</h3>
       <div class="track-content">
         <p>
           Like readings, Voca contains track tags. This provides a more granular
@@ -186,7 +98,7 @@ import VegaAltairChart from "../components/VegaAltairChart.astro";
 
         <p>
           To understand the differences, we look at the top 50 most frequent
-          reading and track tags.
+          reading and track tags at all.
         </p>
 
         <div class="two-col">
@@ -726,6 +638,7 @@ import VegaAltairChart from "../components/VegaAltairChart.astro";
           and the tracks. We can also look at the most frequently co-occuring
           reading and track tags.
         </p>
+      </div>
 
         <div class="scrollable-table">
           <table class="grid">
@@ -1009,7 +922,100 @@ import VegaAltairChart from "../components/VegaAltairChart.astro";
           These breakdowns suggest that the track tags occasionally serve a
           different purpose than the reading tags.
         </p>
-      </div>
+        
+
+      <h3>Why explore digital tags?</h3>
+      <p>
+        The data from institutional digital archives such as Voca may surprise
+        users with its evidence of human creation. Despite a clean, alphabetized
+        digital interface, the tags contain language that resists
+        standardization and that reflects individual experiences with the
+        recordings. For example, the tags ‘surreal’ and ‘surrealism’ both
+        appear. An automated tagger would likely have collapsed these into one
+        term. The existence of both is evidence of the multiple taggers who made
+        slightly different associations with similar content.
+      </p>
+      <p>
+        While some digital archives develop less standardized metadata as a
+        result of community tagging practices, Voca's archive is an excellent
+        example of a digital archive which has been processed and tagged by
+        library staff members and still contains broad variation in tags. Both
+        the variations of actual words used and the type of data that seems to
+        have been prioritized in the tags varies between readings. The poetry
+        center has been building Voca for x years; this sort of variation
+        reflects the changes in staff, workflows, and understandings of digital
+        data over time.
+      </p>
+      <p>
+        Voca's archive, however, is an excellent example of a digital archive
+        which has been processed and tagged solely by library staff members and
+        still contains broad variation in tags. Both the variations of actual
+        words used and the type of data that seems to have been prioritized in
+        the tags varies between readings. The poetry center has been building
+        Voca for x years; this sort of variation reflects the changes in staff,
+        workflows, and understandings of digital data over time.
+      </p>
+      <p>
+        This kind of messy data is common in digital archives today, but it may
+        soon be seen as a product of its time. As AI tools become more routinely
+        used in library work, the future of digital tagging practices like
+        Vocas's grow even more uncertain.
+      </p>
+      <p>
+        Standardized digital tagging systems offer many benefits to digital
+        archives. They create data that is more user-friendly, more
+        search-engine friendly, and likely in smaller amounts. The purpose of
+        this essay is not to argue for the creation and use of purposefully
+        messy data. Instead, we are curious to discover the narratives contained
+        in this kind of layered, collaborative metadata. This is a particularly
+        interesting question today, as AI tools are becoming more routinely used
+        in library workflows, which makes the future of digital tagging
+        practices even more uncertain.
+      </p>
+
+      <h3>A Typology of Reading Tags</h3>
+
+      <p>
+        The tags themselves consist of thousands of unique words and phrases
+        which are associated with the recordings.
+      </p>
+      <p>
+        We scraped these from the site and put them into Google Sheets to
+        enable our data exploration. Voca is an archive of poetry, and many of
+        the tags reflect that subject matter with terms like{" "}
+        <a href="ihttps://voca.arizona.edu/items-with-tag/5965/5965">
+          inside/outside worlds,
+        </a>{" "}
+        <a href="https://voca.arizona.edu/items-with-tag/4835/4835">
+          ultratranslation,
+        </a>{" "}
+        and
+        {" "}
+        <a href="https://voca.arizona.edu/items-with-tag/6409/6409">
+          non-existence,
+        </a>{" "}
+       and many more that seem to reflect a taggers’ interests in and responses to the reading
+        more than any sort of search optimization.
+      </p>
+    </div>
+
+      <h3>Categorizing tags</h3>
+
+      <p>Putting tags into categories is difficult.</p>
+
+      <p>
+        For example, there are multiple definitions of coyote that are reflected
+        in the readings and tracks bearing that tag.
+      </p>
+
+      <img
+        src="visualizing-voca/images/coyote.png"
+        alt="Drawing of the animal coyote"
+      />
+
+      <p>Sometimes the nature of the word resists a category.</p>
+      <TagBorderland client:visible />
+
 
       <h3>Tag Analysis Takeaways</h3>
       <div class="conclusion-content">
