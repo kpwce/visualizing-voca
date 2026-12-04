@@ -84,561 +84,555 @@ import VegaAltairChart from "../components/VegaAltairChart.astro";
           poems will likely be discovered as a result of time spend in the digital
           archive, rather than directly from a search.
         </p>
-        <p>
-          With these constraints in mind, we can compare the top 50 tags
-          associated with readings with the top 50 associated with tracks.
-        </p>
 
         <h3>Reading vs. Track Tags</h3>
-      <div class="track-content">
-        <p>
-          Like readings, Voca contains track tags. This provides a more granular
-          breakdown of topics in a reading.
-        </p>
+        <div class="track-content">
+          <p>
+            With the constraints around what is and is not included in the tags
+            in mind, we can look at the top 50 most frequent reading and track
+            tags.
+          </p>
 
-        <p>
-          To understand the differences, we look at the top 50 most frequent
-          reading and track tags at all.
-        </p>
+          <div class="two-col">
+            <div class="scrollable-table">
+              <table class="grid">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Tag (Reading)</th>
+                    <th>Frequency</th>
+                  </tr>
+                </thead>
 
-        <div class="two-col">
-          <div class="scrollable-table">
-            <table class="grid">
-              <thead>
-                <tr>
-                  <th>Rank</th>
-                  <th>Tag (Reading)</th>
-                  <th>Frequency</th>
-                </tr>
-              </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>family</td>
+                    <td>173</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>humor</td>
+                    <td>151</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>prose</td>
+                    <td>138</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>death</td>
+                    <td>127</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td>fiction</td>
+                    <td>110</td>
+                  </tr>
+                  <tr>
+                    <td>6</td>
+                    <td>nature</td>
+                    <td>104</td>
+                  </tr>
+                  <tr>
+                    <td>7</td>
+                    <td>love</td>
+                    <td>97</td>
+                  </tr>
+                  <tr>
+                    <td>8</td>
+                    <td>history</td>
+                    <td>81</td>
+                  </tr>
+                  <tr>
+                    <td>9</td>
+                    <td>translation</td>
+                    <td>76</td>
+                  </tr>
+                  <tr>
+                    <td>10</td>
+                    <td>ua faculty</td>
+                    <td>65</td>
+                  </tr>
+                  <tr>
+                    <td>11</td>
+                    <td>animals</td>
+                    <td>63</td>
+                  </tr>
+                  <tr>
+                    <td>12</td>
+                    <td>war</td>
+                    <td>62</td>
+                  </tr>
+                  <tr>
+                    <td>13</td>
+                    <td>narrative</td>
+                    <td>59</td>
+                  </tr>
+                  <tr>
+                    <td>14</td>
+                    <td>childhood</td>
+                    <td>59</td>
+                  </tr>
+                  <tr>
+                    <td>15</td>
+                    <td>bilingual</td>
+                    <td>58</td>
+                  </tr>
+                  <tr>
+                    <td>16</td>
+                    <td>memory</td>
+                    <td>57</td>
+                  </tr>
+                  <tr>
+                    <td>17</td>
+                    <td>music</td>
+                    <td>54</td>
+                  </tr>
+                  <tr>
+                    <td>18</td>
+                    <td>grief</td>
+                    <td>51</td>
+                  </tr>
+                  <tr>
+                    <td>19</td>
+                    <td>language</td>
+                    <td>48</td>
+                  </tr>
+                  <tr>
+                    <td>20</td>
+                    <td>violence</td>
+                    <td>46</td>
+                  </tr>
+                  <tr>
+                    <td>21</td>
+                    <td>sexuality</td>
+                    <td>44</td>
+                  </tr>
+                  <tr>
+                    <td>22</td>
+                    <td>poet laureate</td>
+                    <td>43</td>
+                  </tr>
+                  <tr>
+                    <td>23</td>
+                    <td>political poetry</td>
+                    <td>43</td>
+                  </tr>
+                  <tr>
+                    <td>24</td>
+                    <td>elegy</td>
+                    <td>43</td>
+                  </tr>
+                  <tr>
+                    <td>25</td>
+                    <td>identity</td>
+                    <td>43</td>
+                  </tr>
+                  <tr>
+                    <td>26</td>
+                    <td>performance</td>
+                    <td>43</td>
+                  </tr>
+                  <tr>
+                    <td>27</td>
+                    <td>song</td>
+                    <td>43</td>
+                  </tr>
+                  <tr>
+                    <td>28</td>
+                    <td>memoir</td>
+                    <td>42</td>
+                  </tr>
+                  <tr>
+                    <td>29</td>
+                    <td>novel</td>
+                    <td>40</td>
+                  </tr>
+                  <tr>
+                    <td>30</td>
+                    <td>innovative</td>
+                    <td>38</td>
+                  </tr>
+                  <tr>
+                    <td>31</td>
+                    <td>race</td>
+                    <td>36</td>
+                  </tr>
+                  <tr>
+                    <td>32</td>
+                    <td>prose poem</td>
+                    <td>36</td>
+                  </tr>
+                  <tr>
+                    <td>33</td>
+                    <td>ecology</td>
+                    <td>35</td>
+                  </tr>
+                  <tr>
+                    <td>34</td>
+                    <td>time</td>
+                    <td>34</td>
+                  </tr>
+                  <tr>
+                    <td>35</td>
+                    <td>marriage</td>
+                    <td>34</td>
+                  </tr>
+                  <tr>
+                    <td>36</td>
+                    <td>relationships</td>
+                    <td>34</td>
+                  </tr>
+                  <tr>
+                    <td>37</td>
+                    <td>feminism</td>
+                    <td>34</td>
+                  </tr>
+                  <tr>
+                    <td>38</td>
+                    <td>women</td>
+                    <td>33</td>
+                  </tr>
+                  <tr>
+                    <td>39</td>
+                    <td>desert</td>
+                    <td>31</td>
+                  </tr>
+                  <tr>
+                    <td>40</td>
+                    <td>southwest</td>
+                    <td>31</td>
+                  </tr>
+                  <tr>
+                    <td>41</td>
+                    <td>mothers</td>
+                    <td>31</td>
+                  </tr>
+                  <tr>
+                    <td>42</td>
+                    <td>Tucsonan</td>
+                    <td>30</td>
+                  </tr>
+                  <tr>
+                    <td>43</td>
+                    <td>birds</td>
+                    <td>29</td>
+                  </tr>
+                  <tr>
+                    <td>44</td>
+                    <td>travel</td>
+                    <td>29</td>
+                  </tr>
+                  <tr>
+                    <td>45</td>
+                    <td>fathers</td>
+                    <td>29</td>
+                  </tr>
+                  <tr>
+                    <td>46</td>
+                    <td>pulitzer prize winner</td>
+                    <td>29</td>
+                  </tr>
+                  <tr>
+                    <td>47</td>
+                    <td>gender</td>
+                    <td>29</td>
+                  </tr>
+                  <tr>
+                    <td>48</td>
+                    <td>dreams</td>
+                    <td>28</td>
+                  </tr>
+                  <tr>
+                    <td>49</td>
+                    <td>water</td>
+                    <td>28</td>
+                  </tr>
+                  <tr>
+                    <td>50</td>
+                    <td>the body</td>
+                    <td>28</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>family</td>
-                  <td>173</td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>humor</td>
-                  <td>151</td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td>prose</td>
-                  <td>138</td>
-                </tr>
-                <tr>
-                  <td>4</td>
-                  <td>death</td>
-                  <td>127</td>
-                </tr>
-                <tr>
-                  <td>5</td>
-                  <td>fiction</td>
-                  <td>110</td>
-                </tr>
-                <tr>
-                  <td>6</td>
-                  <td>nature</td>
-                  <td>104</td>
-                </tr>
-                <tr>
-                  <td>7</td>
-                  <td>love</td>
-                  <td>97</td>
-                </tr>
-                <tr>
-                  <td>8</td>
-                  <td>history</td>
-                  <td>81</td>
-                </tr>
-                <tr>
-                  <td>9</td>
-                  <td>translation</td>
-                  <td>76</td>
-                </tr>
-                <tr>
-                  <td>10</td>
-                  <td>ua faculty</td>
-                  <td>65</td>
-                </tr>
-                <tr>
-                  <td>11</td>
-                  <td>animals</td>
-                  <td>63</td>
-                </tr>
-                <tr>
-                  <td>12</td>
-                  <td>war</td>
-                  <td>62</td>
-                </tr>
-                <tr>
-                  <td>13</td>
-                  <td>narrative</td>
-                  <td>59</td>
-                </tr>
-                <tr>
-                  <td>14</td>
-                  <td>childhood</td>
-                  <td>59</td>
-                </tr>
-                <tr>
-                  <td>15</td>
-                  <td>bilingual</td>
-                  <td>58</td>
-                </tr>
-                <tr>
-                  <td>16</td>
-                  <td>memory</td>
-                  <td>57</td>
-                </tr>
-                <tr>
-                  <td>17</td>
-                  <td>music</td>
-                  <td>54</td>
-                </tr>
-                <tr>
-                  <td>18</td>
-                  <td>grief</td>
-                  <td>51</td>
-                </tr>
-                <tr>
-                  <td>19</td>
-                  <td>language</td>
-                  <td>48</td>
-                </tr>
-                <tr>
-                  <td>20</td>
-                  <td>violence</td>
-                  <td>46</td>
-                </tr>
-                <tr>
-                  <td>21</td>
-                  <td>sexuality</td>
-                  <td>44</td>
-                </tr>
-                <tr>
-                  <td>22</td>
-                  <td>poet laureate</td>
-                  <td>43</td>
-                </tr>
-                <tr>
-                  <td>23</td>
-                  <td>political poetry</td>
-                  <td>43</td>
-                </tr>
-                <tr>
-                  <td>24</td>
-                  <td>elegy</td>
-                  <td>43</td>
-                </tr>
-                <tr>
-                  <td>25</td>
-                  <td>identity</td>
-                  <td>43</td>
-                </tr>
-                <tr>
-                  <td>26</td>
-                  <td>performance</td>
-                  <td>43</td>
-                </tr>
-                <tr>
-                  <td>27</td>
-                  <td>song</td>
-                  <td>43</td>
-                </tr>
-                <tr>
-                  <td>28</td>
-                  <td>memoir</td>
-                  <td>42</td>
-                </tr>
-                <tr>
-                  <td>29</td>
-                  <td>novel</td>
-                  <td>40</td>
-                </tr>
-                <tr>
-                  <td>30</td>
-                  <td>innovative</td>
-                  <td>38</td>
-                </tr>
-                <tr>
-                  <td>31</td>
-                  <td>race</td>
-                  <td>36</td>
-                </tr>
-                <tr>
-                  <td>32</td>
-                  <td>prose poem</td>
-                  <td>36</td>
-                </tr>
-                <tr>
-                  <td>33</td>
-                  <td>ecology</td>
-                  <td>35</td>
-                </tr>
-                <tr>
-                  <td>34</td>
-                  <td>time</td>
-                  <td>34</td>
-                </tr>
-                <tr>
-                  <td>35</td>
-                  <td>marriage</td>
-                  <td>34</td>
-                </tr>
-                <tr>
-                  <td>36</td>
-                  <td>relationships</td>
-                  <td>34</td>
-                </tr>
-                <tr>
-                  <td>37</td>
-                  <td>feminism</td>
-                  <td>34</td>
-                </tr>
-                <tr>
-                  <td>38</td>
-                  <td>women</td>
-                  <td>33</td>
-                </tr>
-                <tr>
-                  <td>39</td>
-                  <td>desert</td>
-                  <td>31</td>
-                </tr>
-                <tr>
-                  <td>40</td>
-                  <td>southwest</td>
-                  <td>31</td>
-                </tr>
-                <tr>
-                  <td>41</td>
-                  <td>mothers</td>
-                  <td>31</td>
-                </tr>
-                <tr>
-                  <td>42</td>
-                  <td>Tucsonan</td>
-                  <td>30</td>
-                </tr>
-                <tr>
-                  <td>43</td>
-                  <td>birds</td>
-                  <td>29</td>
-                </tr>
-                <tr>
-                  <td>44</td>
-                  <td>travel</td>
-                  <td>29</td>
-                </tr>
-                <tr>
-                  <td>45</td>
-                  <td>fathers</td>
-                  <td>29</td>
-                </tr>
-                <tr>
-                  <td>46</td>
-                  <td>pulitzer prize winner</td>
-                  <td>29</td>
-                </tr>
-                <tr>
-                  <td>47</td>
-                  <td>gender</td>
-                  <td>29</td>
-                </tr>
-                <tr>
-                  <td>48</td>
-                  <td>dreams</td>
-                  <td>28</td>
-                </tr>
-                <tr>
-                  <td>49</td>
-                  <td>water</td>
-                  <td>28</td>
-                </tr>
-                <tr>
-                  <td>50</td>
-                  <td>the body</td>
-                  <td>28</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="scrollable-table">
+              <table class="grid">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Tag (Track)</th>
+                    <th>Frequency</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>time</td>
+                    <td>87</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>death</td>
+                    <td>81</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>mortality</td>
+                    <td>81</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>humor</td>
+                    <td>72</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td>translation</td>
+                    <td>67</td>
+                  </tr>
+                  <tr>
+                    <td>6</td>
+                    <td>language</td>
+                    <td>62</td>
+                  </tr>
+                  <tr>
+                    <td>7</td>
+                    <td>nature</td>
+                    <td>62</td>
+                  </tr>
+                  <tr>
+                    <td>8</td>
+                    <td>repetition</td>
+                    <td>62</td>
+                  </tr>
+                  <tr>
+                    <td>9</td>
+                    <td>grief</td>
+                    <td>58</td>
+                  </tr>
+                  <tr>
+                    <td>10</td>
+                    <td>memory</td>
+                    <td>57</td>
+                  </tr>
+                  <tr>
+                    <td>11</td>
+                    <td>childhood</td>
+                    <td>56</td>
+                  </tr>
+                  <tr>
+                    <td>12</td>
+                    <td>prose poem</td>
+                    <td>54</td>
+                  </tr>
+                  <tr>
+                    <td>13</td>
+                    <td>family</td>
+                    <td>53</td>
+                  </tr>
+                  <tr>
+                    <td>14</td>
+                    <td>daily life</td>
+                    <td>53</td>
+                  </tr>
+                  <tr>
+                    <td>15</td>
+                    <td>intimacy</td>
+                    <td>51</td>
+                  </tr>
+                  <tr>
+                    <td>16</td>
+                    <td>the body</td>
+                    <td>48</td>
+                  </tr>
+                  <tr>
+                    <td>17</td>
+                    <td>love</td>
+                    <td>46</td>
+                  </tr>
+                  <tr>
+                    <td>18</td>
+                    <td>history</td>
+                    <td>42</td>
+                  </tr>
+                  <tr>
+                    <td>19</td>
+                    <td>survival</td>
+                    <td>42</td>
+                  </tr>
+                  <tr>
+                    <td>20</td>
+                    <td>violence</td>
+                    <td>41</td>
+                  </tr>
+                  <tr>
+                    <td>21</td>
+                    <td>america</td>
+                    <td>39</td>
+                  </tr>
+                  <tr>
+                    <td>22</td>
+                    <td>surreal</td>
+                    <td>39</td>
+                  </tr>
+                  <tr>
+                    <td>23</td>
+                    <td>earth</td>
+                    <td>38</td>
+                  </tr>
+                  <tr>
+                    <td>24</td>
+                    <td>love poem</td>
+                    <td>35</td>
+                  </tr>
+                  <tr>
+                    <td>25</td>
+                    <td>humanity</td>
+                    <td>33</td>
+                  </tr>
+                  <tr>
+                    <td>26</td>
+                    <td>lineage</td>
+                    <td>33</td>
+                  </tr>
+                  <tr>
+                    <td>27</td>
+                    <td>friendship</td>
+                    <td>30</td>
+                  </tr>
+                  <tr>
+                    <td>28</td>
+                    <td>Spanish translation</td>
+                    <td>29</td>
+                  </tr>
+                  <tr>
+                    <td>29</td>
+                    <td>war</td>
+                    <td>28</td>
+                  </tr>
+                  <tr>
+                    <td>30</td>
+                    <td>labor</td>
+                    <td>27</td>
+                  </tr>
+                  <tr>
+                    <td>31</td>
+                    <td>desert</td>
+                    <td>26</td>
+                  </tr>
+                  <tr>
+                    <td>32</td>
+                    <td>song</td>
+                    <td>26</td>
+                  </tr>
+                  <tr>
+                    <td>33</td>
+                    <td>animals</td>
+                    <td>25</td>
+                  </tr>
+                  <tr>
+                    <td>34</td>
+                    <td>letter</td>
+                    <td>25</td>
+                  </tr>
+                  <tr>
+                    <td>35</td>
+                    <td>short poem</td>
+                    <td>25</td>
+                  </tr>
+                  <tr>
+                    <td>36</td>
+                    <td>loss</td>
+                    <td>24</td>
+                  </tr>
+                  <tr>
+                    <td>37</td>
+                    <td>sonnet</td>
+                    <td>24</td>
+                  </tr>
+                  <tr>
+                    <td>38</td>
+                    <td>long poem</td>
+                    <td>23</td>
+                  </tr>
+                  <tr>
+                    <td>39</td>
+                    <td>mother</td>
+                    <td>23</td>
+                  </tr>
+                  <tr>
+                    <td>40</td>
+                    <td>bilingual</td>
+                    <td>22</td>
+                  </tr>
+                  <tr>
+                    <td>41</td>
+                    <td>writing</td>
+                    <td>20</td>
+                  </tr>
+                  <tr>
+                    <td>42</td>
+                    <td>fiction</td>
+                    <td>20</td>
+                  </tr>
+                  <tr>
+                    <td>43</td>
+                    <td>landscape</td>
+                    <td>20</td>
+                  </tr>
+                  <tr>
+                    <td>44</td>
+                    <td>ancestry</td>
+                    <td>20</td>
+                  </tr>
+                  <tr>
+                    <td>45</td>
+                    <td>immigration</td>
+                    <td>20</td>
+                  </tr>
+                  <tr>
+                    <td>46</td>
+                    <td>land</td>
+                    <td>20</td>
+                  </tr>
+                  <tr>
+                    <td>47</td>
+                    <td>pandemic</td>
+                    <td>20</td>
+                  </tr>
+                  <tr>
+                    <td>48</td>
+                    <td>california</td>
+                    <td>19</td>
+                  </tr>
+                  <tr>
+                    <td>49</td>
+                    <td>music</td>
+                    <td>19</td>
+                  </tr>
+                  <tr>
+                    <td>50</td>
+                    <td>food</td>
+                    <td>19</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <div class="scrollable-table">
-            <table class="grid">
-              <thead>
-                <tr>
-                  <th>Rank</th>
-                  <th>Tag (Track)</th>
-                  <th>Frequency</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>time</td>
-                  <td>87</td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>death</td>
-                  <td>81</td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td>mortality</td>
-                  <td>81</td>
-                </tr>
-                <tr>
-                  <td>4</td>
-                  <td>humor</td>
-                  <td>72</td>
-                </tr>
-                <tr>
-                  <td>5</td>
-                  <td>translation</td>
-                  <td>67</td>
-                </tr>
-                <tr>
-                  <td>6</td>
-                  <td>language</td>
-                  <td>62</td>
-                </tr>
-                <tr>
-                  <td>7</td>
-                  <td>nature</td>
-                  <td>62</td>
-                </tr>
-                <tr>
-                  <td>8</td>
-                  <td>repetition</td>
-                  <td>62</td>
-                </tr>
-                <tr>
-                  <td>9</td>
-                  <td>grief</td>
-                  <td>58</td>
-                </tr>
-                <tr>
-                  <td>10</td>
-                  <td>memory</td>
-                  <td>57</td>
-                </tr>
-                <tr>
-                  <td>11</td>
-                  <td>childhood</td>
-                  <td>56</td>
-                </tr>
-                <tr>
-                  <td>12</td>
-                  <td>prose poem</td>
-                  <td>54</td>
-                </tr>
-                <tr>
-                  <td>13</td>
-                  <td>family</td>
-                  <td>53</td>
-                </tr>
-                <tr>
-                  <td>14</td>
-                  <td>daily life</td>
-                  <td>53</td>
-                </tr>
-                <tr>
-                  <td>15</td>
-                  <td>intimacy</td>
-                  <td>51</td>
-                </tr>
-                <tr>
-                  <td>16</td>
-                  <td>the body</td>
-                  <td>48</td>
-                </tr>
-                <tr>
-                  <td>17</td>
-                  <td>love</td>
-                  <td>46</td>
-                </tr>
-                <tr>
-                  <td>18</td>
-                  <td>history</td>
-                  <td>42</td>
-                </tr>
-                <tr>
-                  <td>19</td>
-                  <td>survival</td>
-                  <td>42</td>
-                </tr>
-                <tr>
-                  <td>20</td>
-                  <td>violence</td>
-                  <td>41</td>
-                </tr>
-                <tr>
-                  <td>21</td>
-                  <td>america</td>
-                  <td>39</td>
-                </tr>
-                <tr>
-                  <td>22</td>
-                  <td>surreal</td>
-                  <td>39</td>
-                </tr>
-                <tr>
-                  <td>23</td>
-                  <td>earth</td>
-                  <td>38</td>
-                </tr>
-                <tr>
-                  <td>24</td>
-                  <td>love poem</td>
-                  <td>35</td>
-                </tr>
-                <tr>
-                  <td>25</td>
-                  <td>humanity</td>
-                  <td>33</td>
-                </tr>
-                <tr>
-                  <td>26</td>
-                  <td>lineage</td>
-                  <td>33</td>
-                </tr>
-                <tr>
-                  <td>27</td>
-                  <td>friendship</td>
-                  <td>30</td>
-                </tr>
-                <tr>
-                  <td>28</td>
-                  <td>Spanish translation</td>
-                  <td>29</td>
-                </tr>
-                <tr>
-                  <td>29</td>
-                  <td>war</td>
-                  <td>28</td>
-                </tr>
-                <tr>
-                  <td>30</td>
-                  <td>labor</td>
-                  <td>27</td>
-                </tr>
-                <tr>
-                  <td>31</td>
-                  <td>desert</td>
-                  <td>26</td>
-                </tr>
-                <tr>
-                  <td>32</td>
-                  <td>song</td>
-                  <td>26</td>
-                </tr>
-                <tr>
-                  <td>33</td>
-                  <td>animals</td>
-                  <td>25</td>
-                </tr>
-                <tr>
-                  <td>34</td>
-                  <td>letter</td>
-                  <td>25</td>
-                </tr>
-                <tr>
-                  <td>35</td>
-                  <td>short poem</td>
-                  <td>25</td>
-                </tr>
-                <tr>
-                  <td>36</td>
-                  <td>loss</td>
-                  <td>24</td>
-                </tr>
-                <tr>
-                  <td>37</td>
-                  <td>sonnet</td>
-                  <td>24</td>
-                </tr>
-                <tr>
-                  <td>38</td>
-                  <td>long poem</td>
-                  <td>23</td>
-                </tr>
-                <tr>
-                  <td>39</td>
-                  <td>mother</td>
-                  <td>23</td>
-                </tr>
-                <tr>
-                  <td>40</td>
-                  <td>bilingual</td>
-                  <td>22</td>
-                </tr>
-                <tr>
-                  <td>41</td>
-                  <td>writing</td>
-                  <td>20</td>
-                </tr>
-                <tr>
-                  <td>42</td>
-                  <td>fiction</td>
-                  <td>20</td>
-                </tr>
-                <tr>
-                  <td>43</td>
-                  <td>landscape</td>
-                  <td>20</td>
-                </tr>
-                <tr>
-                  <td>44</td>
-                  <td>ancestry</td>
-                  <td>20</td>
-                </tr>
-                <tr>
-                  <td>45</td>
-                  <td>immigration</td>
-                  <td>20</td>
-                </tr>
-                <tr>
-                  <td>46</td>
-                  <td>land</td>
-                  <td>20</td>
-                </tr>
-                <tr>
-                  <td>47</td>
-                  <td>pandemic</td>
-                  <td>20</td>
-                </tr>
-                <tr>
-                  <td>48</td>
-                  <td>california</td>
-                  <td>19</td>
-                </tr>
-                <tr>
-                  <td>49</td>
-                  <td>music</td>
-                  <td>19</td>
-                </tr>
-                <tr>
-                  <td>50</td>
-                  <td>food</td>
-                  <td>19</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <p>
+            The above tables allow us to see the differences between which tags
+            are associated with full readings and which are associated with
+            single tracks, but do not capture the relationship between the
+            reading and track tags. To visualize that, we can look at the most
+            frequently co-occuring reading and track tags.
+          </p>
         </div>
-
-        <p>
-          The tables above do not capture the relationship between the readings
-          and the tracks. We can also look at the most frequently co-occuring
-          reading and track tags.
-        </p>
-      </div>
 
         <div class="scrollable-table">
           <table class="grid">
@@ -922,38 +916,105 @@ import VegaAltairChart from "../components/VegaAltairChart.astro";
           These breakdowns suggest that the track tags occasionally serve a
           different purpose than the reading tags.
         </p>
-        
 
+        <h3>A Typology of Reading Tags</h3>
+
+        <p>
+          The tags themselves consist of thousands of unique words and phrases
+          which are associated with the recordings.
+        </p>
+        <p>
+          We scraped these from the site and put them into Google Sheets to
+          enable our data exploration. Voca is an archive of poetry, and many of
+          the tags reflect that subject matter with terms like{" "}
+          <a href="ihttps://voca.arizona.edu/items-with-tag/5965/5965">
+            inside/outside worlds,
+          </a>{" "}
+          <a href="https://voca.arizona.edu/items-with-tag/4835/4835">
+            ultratranslation,
+          </a>{" "}
+          and
+          {" "}
+          <a href="https://voca.arizona.edu/items-with-tag/6409/6409">
+            non-existence,
+          </a>{" "}
+          and many more that seem to reflect a taggers’ interests in and responses
+          to the reading more than any sort of search optimization.
+        </p>
+      </div>
+
+      <h3>Categorizing tags</h3>
+
+      <p>
+        Our first engagement with the tags was an attempt to sort them into more
+        manageable categories. This initial approach was a manual one; we came
+        up with a list of ten semantic categories and attempted to align each
+        tag, one at a time, with a category. This process quickly became almost
+        impossible. For example, ‘borderlands’ is a tag associated with ten
+        poems. In order to organize our tags into a usable list, we would need
+        to engage with the ethical questions surrounding the categorization of a
+        term that exists to resist categories.
+      </p>
+
+      <p>Sometimes the nature of the word resists a category.</p>
+      <TagBorderland client:visible />
+      <p>
+        Many words in the English language, like ‘stole,’ ‘eve,’ and ‘squash’,
+        have multiple meanings. Three definitions of the word ‘coyote’ are used
+        by the various poets represented in the archive.
+      </p>
+
+      <img
+        src="visualizing-voca/images/coyote.png"
+        alt="Drawing of the animal coyote"
+      />
+      <p>
+        In order to categorize the tags in a reasonable amount of time, we
+        needed to involve an automated process. This raises the stakes of the
+        ethical questions around categorization - instead of only relying on our
+        own understandings and biases, we added machine learning associations.
+        It also was not the end of the process. The automatic sorter created 49
+        categories which we condensed into 10. It also created some categories
+        that didn’t work with our own organization - for example, it created a
+        ‘fantasy’ category filled with words commonly found in fantasy
+        literature (e.g. ‘chaos,’ ‘wit,’ and ‘vulnerability’).
+      </p>
+      <p>
+        The ten categories we created: <b>Language, Race, and Ethnicity</b>;
+        <b>People</b>; <b>Violence, Politics, and Justice</b>; <b>Mental and Physical Wellbeing</b>;
+        <b>Culture</b>; <b>Nature and Inanimate Objects</b>; <b>Humanity and Philosophy</b>; <b>Sex and
+        Gender</b>; <b>laces, Spaces, Time, and Movement</b>; and <b>Art and Writing</b>.
+      </p>
+    <!-- Not sure if this is the best presentation of categories -->
+      <p>
+        These final categories are broad as well as imperfect. They are useful to
+        help us conceptualize the breadth of material tagged in Voca and to
+        help us analyze the data. They do not, however, represent a
+        comprehensive list of associations and definitions of the terms in our
+        data set. The necessity of subcategories for each list shows that our
+        categorization of terms is fluid and impossible to strictly enforce.
+      </p>
       <h3>Why explore digital tags?</h3>
       <p>
         The data from institutional digital archives such as Voca may surprise
-        users with its evidence of human creation. Despite a clean, alphabetized
-        digital interface, the tags contain language that resists
+        users with its evidence of human creation. The digital interface is
+        clean and alphabetized, but the tags contain language that resists
         standardization and that reflects individual experiences with the
-        recordings. For example, the tags ‘surreal’ and ‘surrealism’ both
-        appear. An automated tagger would likely have collapsed these into one
-        term. The existence of both is evidence of the multiple taggers who made
-        slightly different associations with similar content.
+        recordings. An automated tagger would likely have collapsed terms like
+        ‘surreal’ and ‘surrealism’ into one term. The existence of both is
+        evidence of the multiple taggers who made slightly different
+        associations with similar content.
       </p>
       <p>
-        While some digital archives develop less standardized metadata as a
-        result of community tagging practices, Voca's archive is an excellent
+        While some digital archives have developed less standardized metadata
+        through integrating community tagging practices, Voca is an excellent
         example of a digital archive which has been processed and tagged by
         library staff members and still contains broad variation in tags. Both
         the variations of actual words used and the type of data that seems to
-        have been prioritized in the tags varies between readings. The poetry
-        center has been building Voca for x years; this sort of variation
-        reflects the changes in staff, workflows, and understandings of digital
-        data over time.
-      </p>
-      <p>
-        Voca's archive, however, is an excellent example of a digital archive
-        which has been processed and tagged solely by library staff members and
-        still contains broad variation in tags. Both the variations of actual
-        words used and the type of data that seems to have been prioritized in
-        the tags varies between readings. The poetry center has been building
-        Voca for x years; this sort of variation reflects the changes in staff,
-        workflows, and understandings of digital data over time.
+        have been prioritized in the tags varies between readings. The Poetry
+        Center began digitizing recordings of readings in 2008; this sort of
+        variation reflects the changes in staff, workflows, and understandings
+        of digital data over time.
       </p>
       <p>
         This kind of messy data is common in digital archives today, but it may
@@ -961,65 +1022,20 @@ import VegaAltairChart from "../components/VegaAltairChart.astro";
         used in library work, the future of digital tagging practices like
         Vocas's grow even more uncertain.
       </p>
-      <p>
-        Standardized digital tagging systems offer many benefits to digital
-        archives. They create data that is more user-friendly, more
-        search-engine friendly, and likely in smaller amounts. The purpose of
-        this essay is not to argue for the creation and use of purposefully
-        messy data. Instead, we are curious to discover the narratives contained
-        in this kind of layered, collaborative metadata. This is a particularly
-        interesting question today, as AI tools are becoming more routinely used
-        in library workflows, which makes the future of digital tagging
-        practices even more uncertain.
-      </p>
-
-      <h3>A Typology of Reading Tags</h3>
-
-      <p>
-        The tags themselves consist of thousands of unique words and phrases
-        which are associated with the recordings.
-      </p>
-      <p>
-        We scraped these from the site and put them into Google Sheets to
-        enable our data exploration. Voca is an archive of poetry, and many of
-        the tags reflect that subject matter with terms like{" "}
-        <a href="ihttps://voca.arizona.edu/items-with-tag/5965/5965">
-          inside/outside worlds,
-        </a>{" "}
-        <a href="https://voca.arizona.edu/items-with-tag/4835/4835">
-          ultratranslation,
-        </a>{" "}
-        and
-        {" "}
-        <a href="https://voca.arizona.edu/items-with-tag/6409/6409">
-          non-existence,
-        </a>{" "}
-       and many more that seem to reflect a taggers’ interests in and responses to the reading
-        more than any sort of search optimization.
-      </p>
-    </div>
-
-      <h3>Categorizing tags</h3>
-
-      <p>Putting tags into categories is difficult.</p>
-
-      <p>
-        For example, there are multiple definitions of coyote that are reflected
-        in the readings and tracks bearing that tag.
-      </p>
-
-      <img
-        src="visualizing-voca/images/coyote.png"
-        alt="Drawing of the animal coyote"
-      />
-
-      <p>Sometimes the nature of the word resists a category.</p>
-      <TagBorderland client:visible />
-
 
       <h3>Tag Analysis Takeaways</h3>
       <div class="conclusion-content">
-        <p>Maryelizabeth come up with brilliant concluding thoughts.</p>
+        <p>
+          Our various analyses of Voca’s tags made it clear that the archive
+          contains records of poetry readings, and also of the human-computer
+          interaction surrounding the process of digitizing and processing those
+          recordings. The practice of tagging is, in some ways, an affective
+          response to the recorded poetry readings as well as a reflection of
+          the methods of digital organization present at a given time. The
+          digital archive is a form of communication across time; data
+          visualization methods allow us to more deeply examine the concepts,
+          methods, and relationships involved in that communication.
+        </p>
       </div>
     </main>
 
