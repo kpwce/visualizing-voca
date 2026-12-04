@@ -12,7 +12,12 @@
   function showIdentityText() {
     borderlandsText = 'Clicked Identity';
   }
-
+  function showPoliticsText() {
+    borderlandsText = 'Clicked Politics';
+  }
+  function showCommunityText() {
+    borderlandsText = 'Clicked Community';
+  }
   function showNewCategory() {
     borderlandsText = 'Clicked None of the above';
   }
@@ -31,11 +36,16 @@
   <button class="borderlands-button" on:click={showIdentityText}>
     Identity
   </button>
+  <button class="borderlands-button" on:click={showPoliticsText}>
+    Politics
+  </button>
+  <button class="borderlands-button" on:click={showCommunityText}>
+   Community
+  </button>
   <button class="borderlands-button" on:click={showNewCategory}>
     New Category
   </button>
 
-  <p>Wow, that was complicated! And that's just one tag!</p>
 </div>
 
 <style>
