@@ -51,8 +51,7 @@
 <style>
     button {
         color: black;
-        background-color: rgb(170, 124, 84);
-        font-family: 'Courier New', Courier, monospace;
+        background-color:rgb(121, 163, 222);
         font-weight: bold;
         border-style: none;
         padding: 20px;
@@ -62,12 +61,13 @@
     }
 
     button:hover {
-        background-color: rgb(126, 86, 50);
+        background-color: rgb(170, 192, 224);
     }
 
     #borderlands-text {
+        padding: 10px;
         border-color: black;
-        border-style: double;
-        border-radius: 5px;
+        border-style: dashed;
+        border-radius: 2px;
     }
 </style>
