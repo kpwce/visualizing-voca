@@ -1,6 +1,7 @@
 ---
 import TagCanvas from "../components/TagCanvas.svelte";
 import TagBorderland from "../components/TagBorderland.svelte";
+import TagTypology from "../components/TagTypology.svelte";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
@@ -1051,7 +1052,8 @@ import VegaAltairChart from "../components/VegaAltairChart.astro";
         <b>Sex and Gender</b>; <b>Places, Spaces, Time, and Movement</b>; and{" "}
         <b>Art and Writing</b>.
       </p>
-      <!-- Not sure if this is the best presentation of categories -->
+      
+      <TagTypology client:load/>
       <p>
         These final categories are broad as well as imperfect. They are useful
         to help us conceptualize the breadth of material tagged in Voca and to
