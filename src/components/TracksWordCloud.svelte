@@ -176,7 +176,7 @@
 				<tbody>
 					{#if !selectedWord}
 						<tr>
-							<td colspan="3">Select a word.</td>
+							<td colspan="3">Select a word from the word cloud.</td>
 						</tr>
 					{:else if filteredTracks.length === 0}
 						<tr>
