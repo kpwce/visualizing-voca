@@ -5,7 +5,7 @@
   import { interpolateZoom } from "d3-interpolate";
   import { scaleOrdinal } from "d3-scale";
   import { schemeTableau10 } from "d3-scale-chromatic";
-  import { zoom as d3Zoom, zoomIdentity } from "d3-zoom";
+  import { zoom as d3Zoom } from "d3-zoom";
   import "d3-transition";
 
   let { data, width = 800, height = 800, duration = 750 } = $props();
@@ -15,117 +15,128 @@
   $effect(() => {
     if (!container || !data) return;
 
-    // build from root
     const root = pack().size([width, height]).padding(3)(
       hierarchy(data)
         .sum((d) => d.value || 0)
         .sort((a, b) => b.value - a.value),
     );
 
-    // colors based on first-level categories
     const color = scaleOrdinal(schemeTableau10);
-
     root.children?.forEach((d) => color(d.data.name));
 
     root.each((d) => {
       let ancestor = d;
-
       while (ancestor.depth > 1) {
         ancestor = ancestor.parent;
       }
-
       d.categoryColor = d.depth === 0 ? "#334155" : color(ancestor.data.name);
     });
 
     let focus = root;
-    let view;
+    let view = [root.x, root.y, root.r * 2];
     let hoveredNode = null;
+    let focusedNode = null;
     let userScale = 1;
 
-    // SVG
+    // SVG with accessible landmark role
     const svg = select(container)
       .append("svg")
       .attr("viewBox", `0 0 ${width} ${height}`)
       .attr("width", "100%")
+      .attr("role", "img")
+      .attr("aria-label", `Zoomable circle packing chart of ${data.name || "data"}`)
       .style("display", "block")
       .style("max-width", "100%")
       .style("touch-action", "none")
       .style("cursor", "grab");
 
-    // Background
     const background = svg
       .append("rect")
       .attr("width", width)
       .attr("height", height)
       .attr("fill", "transparent");
 
-    // Main viewport: D3 zoom transforms this group
     const viewport = svg.append("g");
 
-    // Circles
+    // Circles (Interactive & Keyboard Accessible)
     const circles = viewport
       .append("g")
       .selectAll("circle")
       .data(root.descendants().slice(1))
       .join("circle")
       .attr("fill", (d) => d.categoryColor)
-      .attr("fill-opacity", (d) => (d.children ? 0.9 : 0.65))
+      .attr("fill-opacity", (d) => (d.children ? 0.85 : 0.65))
       .attr("stroke", "#ffffff")
       .attr("stroke-width", 1.5)
+      .attr("tabindex", (d) => (d.parent === root ? "0" : "-1"))
+      .attr("role", (d) => (d.children ? "button" : "graphics-symbol"))
+      .attr("aria-label", (d) => {
+        const val = d.value ? `, value ${d.value}` : "";
+        const action = d.children ? ". Press Enter to zoom in" : "";
+        return `${d.data.name}${val}${action}`;
+      })
       .style("cursor", (d) => (d.children ? "pointer" : "default"));
 
-    // Labels
+    // Labels with high-contrast halo for WCAG compliance
     const labels = viewport
       .append("g")
       .attr("text-anchor", "middle")
+      .attr("dy", "0.35em")
       .style("pointer-events", "none")
       .style("font-family", "sans-serif")
       .selectAll("text")
       .data(root.descendants())
       .join("text")
-      .attr("fill", "#111827")
-      .attr("stroke", "none")
+      .attr("fill", "#0f172a")
+      .attr("stroke", "#ffffff")
+      .attr("stroke-width", 3)
+      .attr("stroke-linejoin", "round")
+      .style("paint-order", "stroke")
       .style("font-weight", "600")
       .style("opacity", 0)
       .text((d) => d.data.name);
 
+    // Calculate font size proportional to each circle's visual radius
+    function getFontSize(d) {
+      const k = width / view[2];
+      const visualRadius = d.r * k * userScale;
+      const charCount = Math.max(d.data.name.length, 4);
+
+      // Fit ~85% of the circle's diameter across the character count (avg char width ~0.6em)
+      const maxFitSize = (visualRadius * 1.7) / (charCount * 0.6);
+
+      // Clamp visual size between 11px and 20px, then divide by userScale to counter SVG transform scaling
+      const clampedVisualSize = Math.max(11, Math.min(maxFitSize, 20));
+      return clampedVisualSize / userScale;
+    }
+
     function isVisible(d) {
       if (d === root) return false;
-
-      const k = (width / view[2]) * userScale;
-      const radius = d.r * k;
-      const textWidth = d.data.name.length * 7;
-
-      // if root focus, see first level categories
-      if (d.depth === 1) {
-        return focus === root;
-      }
-
-      // show leaf on hover
-      if (!d.children && d === hoveredNode) {
-        return true;
-      }
-
-      // don't show parent
+      if (d === hoveredNode || d === focusedNode) return true;
       if (d.parent !== focus) return false;
 
-      // leaf labels - show when sufficiently zoomed in
-      if (!d.children) {
-        return radius > 40 && radius * 5 > textWidth;
-      }
+      const k = width / view[2];
+      const visualRadius = d.r * k * userScale;
+      const minTextWidth = d.data.name.length * 6.5;
 
-      // if it fits, then show
-      return radius > 25 && radius * 2 > textWidth;
+      // Show if the circle diameter can comfortably hold the minimum legible text
+      return visualRadius * 1.8 >= minTextWidth && visualRadius > 16;
     }
 
     function updateLabels() {
-      labels.style("opacity", (d) => (isVisible(d) ? 1 : 0));
+      labels
+        .style("opacity", (d) => (isVisible(d) ? 1 : 0))
+        .style("font-size", (d) => `${getFontSize(d)}px`)
+        .attr("stroke-width", 3 / userScale);
     }
 
-    // scale circles and labels
+    // Update keyboard focusability so tab order only hits active level
+    function updateTabIndex() {
+      circles.attr("tabindex", (d) => (d.parent === focus ? "0" : "-1"));
+    }
+
     function zoomTo(v) {
       const k = width / v[2];
-
       view = v;
 
       circles
@@ -136,23 +147,21 @@
         )
         .attr("r", (d) => d.r * k);
 
-      labels
-        .attr(
-          "transform",
-          (d) =>
-            `translate(${(d.x - v[0]) * k + width / 2},${(d.y - v[1]) * k + height / 2})`,
-        )
-        .style("font-size", `${Math.max(10, Math.min(12 * k, 24))}px`);
+      labels.attr(
+        "transform",
+        (d) =>
+          `translate(${(d.x - v[0]) * k + width / 2},${(d.y - v[1]) * k + height / 2})`,
+      );
 
       updateLabels();
     }
 
-    // zoom
     function zoom(target) {
       if (focus === target) return;
 
       focus = target;
       hoveredNode = null;
+      updateTabIndex();
 
       svg.interrupt();
 
@@ -161,19 +170,23 @@
         .duration(duration)
         .tween("zoom", () => {
           const i = interpolateZoom(view, [target.x, target.y, target.r * 2]);
-
           return (t) => zoomTo(i(t));
         });
 
-      transition.on("end", updateLabels);
+      transition.on("end", () => {
+        updateLabels();
+        // Move focus to first child of newly zoomed group for keyboard users
+        const firstChild = circles.filter((d) => d.parent === focus).node();
+        if (firstChild && document.activeElement?.tagName === "circle") {
+          firstChild.focus();
+        }
+      });
     }
 
     circles
       .on("mouseover", (event, d) => {
-        if (!d.children) {
-          hoveredNode = d;
-          updateLabels();
-        }
+        hoveredNode = d;
+        updateLabels();
       })
       .on("mouseout", (event, d) => {
         if (hoveredNode === d) {
@@ -181,10 +194,30 @@
           updateLabels();
         }
       })
+      .on("focus", (event, d) => {
+        focusedNode = d;
+        updateLabels();
+      })
+      .on("blur", (event, d) => {
+        if (focusedNode === d) {
+          focusedNode = null;
+          updateLabels();
+        }
+      })
       .on("click", (event, d) => {
         if (d.children) {
           event.stopPropagation();
           zoom(d);
+        }
+      })
+      .on("keydown", (event, d) => {
+        if ((event.key === "Enter" || event.key === " ") && d.children) {
+          event.preventDefault();
+          event.stopPropagation();
+          zoom(d);
+        } else if (event.key === "Escape" && focus !== root) {
+          event.preventDefault();
+          zoom(focus.parent || root);
         }
       });
 
@@ -200,25 +233,18 @@
         [0, 0],
         [width, height],
       ])
-      .on("start", () => {
-        svg.style("cursor", "grabbing");
-      })
+      .on("start", () => svg.style("cursor", "grabbing"))
       .on("zoom", (event) => {
         viewport.attr("transform", event.transform);
         userScale = event.transform.k;
         updateLabels();
       })
-      .on("end", () => {
-        svg.style("cursor", "grab");
-      });
+      .on("end", () => svg.style("cursor", "grab"));
 
     svg.call(zoomBehavior);
 
     zoomTo([root.x, root.y, root.r * 2]);
 
-    updateLabels();
-
-    // cleanup
     return () => {
       svg.interrupt();
       svg.on(".zoom", null);
@@ -228,4 +254,14 @@
   });
 </script>
 
-<div bind:this={container}></div>
+<div bind:this={container} class="chart-wrapper"></div>
+<style>
+  .chart-wrapper :global(circle:focus) {
+    outline: none;
+  }
+
+  .chart-wrapper :global(circle:focus-visible) {
+    stroke: #0f172a;
+    stroke-width: 3px;
+  }
+</style>
