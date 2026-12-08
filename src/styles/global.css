@@ -101,6 +101,10 @@ p {
 	margin-bottom: 2em;
 }
 
+figcaption {
+	font-size: 14px;
+}
+
 textarea {
 	width: 100%;
 	font-size: 16px;
