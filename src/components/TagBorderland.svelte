@@ -2,24 +2,24 @@
   let borderlandsText = 'Try to categorize the "borderlands" tag.';
 
   function showUSLocationsText() {
-    borderlandsText = 'Clicked US Locations';
+    borderlandsText = 'You chose: U.S. locations. Are borderlands within the U.S. border?';
   }
 
   function showWorldLocationsText() {
-    borderlandsText = 'Clicked World Locations';
+    borderlandsText = 'You chose: World locations. Are borderlands specific points on a map?';
   }
 
   function showIdentityText() {
-    borderlandsText = 'Clicked Identity';
+    borderlandsText = 'You chose: Identity. Are borderlands primarily cultural?';
   }
   function showPoliticsText() {
-    borderlandsText = 'Clicked Politics';
+    borderlandsText = 'You chose: Politics. Do borderlands exist only within a political system?';
   }
   function showCommunityText() {
-    borderlandsText = 'Clicked Community';
+    borderlandsText = 'You chose: Community. Can you define a borderlands community?';
   }
   function showNewCategory() {
-    borderlandsText = 'Clicked None of the above';
+    borderlandsText = 'You chose: New Category. How will you categorize borderlands?';
   }
 </script>
 
