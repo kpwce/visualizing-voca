@@ -1,14 +1,13 @@
 <div class="rd-dashboard">
 
     <p>
-        There is so much more to explore. Around a quarter of the readings in Voca have at least one uncollected or unpublished work. Explore these readings below!
+        There is so much more to explore. Around a quarter of the readings in Voca have at least one uncollected or unpublished work.
     </p>
 
-    <figure>
+    <p>Each dot in the chart represents a reading. Blue dots are readings with at least one uncollected or unpublished work.</p>
 
     <div class="chart" id="chart-container"></div>
-    <figcaption>Each dot represents a reading. Blue dots are readings with at least one uncollected or unpublished work.</figcaption>
-    </figure>
+
 
     <p id="reading-header">Select a reading from above or click below:</p>
     <div class="rd-table-container">

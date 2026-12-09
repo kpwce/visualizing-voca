@@ -1,5 +1,5 @@
 ---
-title: 'Uncollected essay draft'
+title: 'Draft: Uncollected essay'
 description: 'Draft'
 ---
 
