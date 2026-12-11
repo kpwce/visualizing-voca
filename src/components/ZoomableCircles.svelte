@@ -95,7 +95,7 @@
       const k = width / view[2];
       const charCount = Math.max(d.data.name.length, 4);
       const maxFitSize = (d.r * k * 1.7) / (charCount * 0.6);
-      return `${Math.max(10, Math.min(maxFitSize, 20))}px`;
+      return `${Math.max(7, Math.min(maxFitSize, 20))}px`;
     }
 
     function updateUI() {
