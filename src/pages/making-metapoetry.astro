@@ -869,19 +869,21 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 
                 <p>
                     We used Adobe Illustrator to create a map representing many
-                    of the U.S. locations referenced in the tags. The data set also
-                    contains many references to global locations, as well as to oceanic and
-                    cosmological ones, but our map focuses on the U.S. due to time constraints.
+                    of the U.S. locations referenced in the tags. The data set
+                    also contains many references to global locations, as well
+                    as to oceanic and cosmological ones, but our map focuses on
+                    the U.S. due to time constraints.
                 </p>
                 <img
-                src="visualizing-voca/images/map.jpg"
-                alt="Map outline with location data"
-            />
+                    src="visualizing-voca/images/map.jpg"
+                    alt="Map outline with location data"
+                />
                 <p>
-                    We also visited locations around campus that were named as sites for
-                    poetry readings in the metadata. The Modern Languages building's auditorium
-                    hosted decades of readings until the new Poetry Center
-                    opened. It has since been renovated.
+                    We also visited locations around campus that were named as
+                    sites for poetry readings in the metadata. The Modern
+                    Languages building's auditorium hosted decades of readings
+                    until the new Poetry Center opened. It has since been
+                    renovated.
                 </p>
 
                 <p>
@@ -901,7 +903,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
                     helped us to engage with parts of the archive that we might
                     not have otherwise. As we found interesting new words, we
                     were inspired to listen to the poems associated. We also
-                    found that the tags were interesting enough to inspire
+                    found that the tags themselves inspired
                     continued artistic engagement.
                 </p>
                 <p>
@@ -910,7 +912,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
                     to inspire community engagement with the archive. A workshop
                     could focus on making poetry or creating curated magnet
                     poetry sets, or on ideas we have not yet prototyped, such as
-                    3D printed poetry or printmaking with metadata.
+                    3D printed poetry
+                    <sup>
+                        <a href="/visualizing-voca/making-metapoetry#fn6" id="ref6">
+                            6
+                        </a>
+                    </sup>
+                    or printmaking with metadata.
                 </p>
 
                 <h2>Notes</h2>
@@ -971,24 +979,39 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
                                     href="/visualizing-voca/making-metapoetry#ref5"
                                     aria-label="Back"
                                 >
-                                    ↩
+                                    <li id="fn6">
+                                        Lang, A. (2026). Information
+                                        visualization, data materialization:
+                                        Thinking through space and scale in
+                                        literary texts with plotspaces. Digital
+                                        Humanities Quarterly, 20(2).
+                                        https://doi.org/10.63744/dcg5juvxdhmn
+                                        <a
+                                            href="/visualizing-voca/making-metapoetry#ref6"
+                                            aria-label="Back"
+                                        >
+                                            ↩
+                                        </a>
+                                    </li>
                                 </a>
                             </li>
                         </li>
                     </li>
                 </ol>
+                <Footer />
             </p>
         </main>
-        <Footer />
+
+        <script>
+            document
+                .querySelectorAll<HTMLElement>("[data-emoji]")
+                .forEach((el) => {
+                    el.addEventListener("click", () => {
+                        el.classList.remove("float");
+                        void el.offsetWidth;
+                        el.classList.add("float");
+                    });
+                });
+        </script>
     </body>
 </html>
-
-<script>
-    document.querySelectorAll<HTMLElement>("[data-emoji]").forEach((el) => {
-        el.addEventListener("click", () => {
-            el.classList.remove("float");
-            void el.offsetWidth;
-            el.classList.add("float");
-        });
-    });
-</script>
